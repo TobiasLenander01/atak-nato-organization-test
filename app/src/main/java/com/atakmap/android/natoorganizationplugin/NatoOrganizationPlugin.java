@@ -2,10 +2,11 @@
 package com.atakmap.android.natoorganizationplugin;
 
 import android.content.Context;
+import android.view.View;
 
 import com.atak.plugins.impl.PluginContextProvider;
 import com.atak.plugins.impl.PluginLayoutInflater;
-import com.atakmap.android.natoorganizationplugin.R;
+import com.atakmap.android.natoorganizationplugin.controllers.MainLayoutController;
 
 import gov.tak.api.plugin.IPlugin;
 import gov.tak.api.plugin.IServiceController;
@@ -18,14 +19,23 @@ import gov.tak.platform.marshal.MarshalManager;
 
 public class NatoOrganizationPlugin implements IPlugin {
 
+    // PLUGIN VARIABLES
     IServiceController serviceController;
     Context pluginContext;
     IHostUIService uiService;
     ToolbarItem toolbarItem;
     Pane templatePane;
 
+    // CONTROLLERS
+    private MainLayoutController mainLayoutController;
+
+    // CONSTRUCTOR
     public NatoOrganizationPlugin(IServiceController serviceController) {
+
+        // Set serviceController
         this.serviceController = serviceController;
+
+        // Get contextProvider
         final PluginContextProvider ctxProvider = serviceController
                 .getService(PluginContextProvider.class);
         if (ctxProvider != null) {
@@ -33,12 +43,10 @@ public class NatoOrganizationPlugin implements IPlugin {
             pluginContext.setTheme(R.style.ATAKPluginTheme);
         }
 
-        // obtain the UI service
+        // Obtain the UI service
         uiService = serviceController.getService(IHostUIService.class);
 
-        // initialize the toolbar button for the plugin
-
-        // create the button
+        // Initialize the toolbar button for the plugin
         toolbarItem = new ToolbarItem.Builder(
                 pluginContext.getString(R.string.app_name),
                 MarshalManager.marshal(
@@ -56,7 +64,7 @@ public class NatoOrganizationPlugin implements IPlugin {
 
     @Override
     public void onStart() {
-        // the plugin is starting, add the button to the toolbar
+        // The plugin is starting, add the button to the toolbar
         if (uiService == null)
             return;
 
@@ -65,7 +73,7 @@ public class NatoOrganizationPlugin implements IPlugin {
 
     @Override
     public void onStop() {
-        // the plugin is stopping, remove the button from the toolbar
+        // The plugin is stopping, remove the button from the toolbar
         if (uiService == null)
             return;
 
@@ -73,14 +81,16 @@ public class NatoOrganizationPlugin implements IPlugin {
     }
 
     private void showPane() {
-        // instantiate the plugin view if necessary
+        // Instantiate the plugin view if necessary
         if(templatePane == null) {
-            // Remember to use the PluginLayoutInflator if you are actually inflating a custom view
-            // In this case, using it is not necessary - but I am putting it here to remind
-            // developers to look at this Inflator
+            // 1. Inflate the layout using PluginLayoutInflater
+            View pluginView = PluginLayoutInflater.inflate(pluginContext, R.layout.main_layout, null);
 
-            templatePane = new PaneBuilder(PluginLayoutInflater.inflate(pluginContext,
-                    R.layout.main_layout, null))
+            // 2. Instantiate the MainLayoutController, passing it the context and the inflated view
+            mainLayoutController = new MainLayoutController(pluginContext, pluginView);
+
+            // 3. Build the pane using the view that the controller now manages
+            templatePane = new PaneBuilder(pluginView)
                     // relative location is set to default; pane will switch location dependent on
                     // current orientation of device screen
                     .setMetaValue(Pane.RELATIVE_LOCATION, Pane.Location.Default)
