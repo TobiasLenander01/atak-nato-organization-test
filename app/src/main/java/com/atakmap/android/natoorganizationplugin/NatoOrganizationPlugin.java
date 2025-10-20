@@ -7,6 +7,7 @@ import android.view.View;
 import com.atak.plugins.impl.PluginContextProvider;
 import com.atak.plugins.impl.PluginLayoutInflater;
 import com.atakmap.android.natoorganizationplugin.controllers.MainLayoutController;
+import com.atakmap.android.natoorganizationplugin.controllers.SecondLayoutController;
 
 import gov.tak.api.plugin.IPlugin;
 import gov.tak.api.plugin.IServiceController;
@@ -24,10 +25,14 @@ public class NatoOrganizationPlugin implements IPlugin {
     Context pluginContext;
     IHostUIService uiService;
     ToolbarItem toolbarItem;
-    Pane templatePane;
+
+    // PANES
+    Pane mainPane;
+    Pane secondPane;
 
     // CONTROLLERS
     private MainLayoutController mainLayoutController;
+    private SecondLayoutController secondLayoutController;
 
     // CONSTRUCTOR
     public NatoOrganizationPlugin(IServiceController serviceController) {
@@ -56,7 +61,7 @@ public class NatoOrganizationPlugin implements IPlugin {
                 .setListener(new ToolbarItemAdapter() {
                     @Override
                     public void onClick(ToolbarItem item) {
-                        showPane();
+                        showMainLayout();
                     }
                 })
                 .build();
@@ -80,30 +85,51 @@ public class NatoOrganizationPlugin implements IPlugin {
         uiService.removeToolbarItem(toolbarItem);
     }
 
-    private void showPane() {
-        // Instantiate the plugin view if necessary
-        if(templatePane == null) {
-            // 1. Inflate the layout using PluginLayoutInflater
-            View pluginView = PluginLayoutInflater.inflate(pluginContext, R.layout.main_layout, null);
+    public void showMainLayout() {
+        // Create the main pane and its controller if they don't exist already
+        if (mainPane == null) {
+            // 1. Inflate the layout
+            View view = PluginLayoutInflater.inflate(pluginContext, R.layout.main_layout, null);
 
-            // 2. Instantiate the MainLayoutController, passing it the context and the inflated view
-            mainLayoutController = new MainLayoutController(pluginContext, pluginView);
+            // 2. Instantiate the controller
+            mainLayoutController = new MainLayoutController(this, view);
 
-            // 3. Build the pane using the view that the controller now manages
-            templatePane = new PaneBuilder(pluginView)
-                    // relative location is set to default; pane will switch location dependent on
-                    // current orientation of device screen
+            // 3. Build the pane
+            mainPane = new PaneBuilder(view)
                     .setMetaValue(Pane.RELATIVE_LOCATION, Pane.Location.Default)
-                    // pane will take up 50% of screen width in landscape mode
                     .setMetaValue(Pane.PREFERRED_WIDTH_RATIO, 0.5D)
-                    // pane will take up 50% of screen height in portrait mode
                     .setMetaValue(Pane.PREFERRED_HEIGHT_RATIO, 0.5D)
                     .build();
         }
 
-        // if the plugin pane is not visible, show it!
-        if(!uiService.isPaneVisible(templatePane)) {
-            uiService.showPane(templatePane, null);
+        // Show the pane if it isn't visible
+        if (!uiService.isPaneVisible(mainPane)) {
+            // This will automatically hide any other panes
+            uiService.showPane(mainPane, null);
+        }
+    }
+
+    public void showSecondLayout() {
+        // Create the second pane and its controller if they don't exist already
+        if (secondPane == null) {
+            // 1. Inflate the layout
+            View view = PluginLayoutInflater.inflate(pluginContext, R.layout.second_layout, null);
+
+            // 2. Instantiate the controller
+            secondLayoutController = new SecondLayoutController(this, view);
+
+            // 3. Build the pane
+            secondPane = new PaneBuilder(view)
+                    .setMetaValue(Pane.RELATIVE_LOCATION, Pane.Location.Default)
+                    .setMetaValue(Pane.PREFERRED_WIDTH_RATIO, 0.5D)
+                    .setMetaValue(Pane.PREFERRED_HEIGHT_RATIO, 0.5D)
+                    .build();
+        }
+
+        // Show the pane if it isn't visible
+        if (!uiService.isPaneVisible(secondPane)) {
+            // This will automatically hide any other panes
+            uiService.showPane(secondPane, null);
         }
     }
 }
