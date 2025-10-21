@@ -79,4 +79,16 @@ public class OrganizationManager {
             unit.getParent().removeChild(unit);
         }
     }
+
+    public void addUnitToParent(Unit unit, Unit parent) {
+        if (parent != null) {
+            parent.addChild(unit);
+        }
+    }
+
+    public void addUnit(Unit unit) {
+        if (rootUnit == null) {
+            rootUnit = unit;
+        }
+    }
 }

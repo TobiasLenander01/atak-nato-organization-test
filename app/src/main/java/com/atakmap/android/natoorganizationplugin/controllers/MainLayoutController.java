@@ -139,4 +139,18 @@ public class MainLayoutController {
 
         return brigadeNode;
     }
+
+    /**
+     * Refresh the tree view to show updated organization structure
+     */
+    public void refreshTreeView() {
+        if (treeView == null) {
+            return;
+        }
+
+        BaseTreeAdapter<?> adapter = (BaseTreeAdapter<?>) treeView.getAdapter();
+        if (adapter != null && ORGANIZATION_MANAGER.getRootUnit() != null) {
+            adapter.setRootNode(ORGANIZATION_MANAGER.getRootUnit());
+        }
+    }
 }
