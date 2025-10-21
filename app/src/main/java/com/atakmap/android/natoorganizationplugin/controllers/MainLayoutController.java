@@ -64,7 +64,7 @@ public class MainLayoutController {
 
     private void setupTreeView() {
         // Create a Base Tree Adapter
-        BaseTreeAdapter<ViewHolder> adapter = new BaseTreeAdapter<>(plugin.getPluginContext(), R.layout.node) {
+        BaseTreeAdapter<ViewHolder> adapter = new BaseTreeAdapter<ViewHolder>(plugin.getPluginContext(), R.layout.node) {
 
             @NonNull
             @Override
@@ -75,6 +75,23 @@ public class MainLayoutController {
             @Override
             public void onBindViewHolder(ViewHolder viewHolder, Object data, int position) {
                 viewHolder.textView.setText(data.toString());
+                if (data instanceof Unit) {
+                    Unit unit = (Unit) data;
+                    switch (unit.getUnitType()) {
+                        case Brigade:
+                            viewHolder.imageView.setImageResource(R.drawable.brigade);
+                            break;
+                        case Battalion:
+                            viewHolder.imageView.setImageResource(R.drawable.battalion);
+                            break;
+                        case Company:
+                            viewHolder.imageView.setImageResource(R.drawable.company);
+                            break;
+                        case Platoon:
+                            viewHolder.imageView.setImageResource(R.drawable.platoon);
+                            break;
+                    }
+                }
             }
         };
 

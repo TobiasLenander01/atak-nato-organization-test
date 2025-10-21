@@ -6,25 +6,30 @@
     android:layout_height="match_parent"
     android:layout_width="match_parent">
 
-    <Button
-        android:id="@+id/button_new_unit"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="New Unit" />
+        android:orientation="horizontal">
+        <Button
+            android:id="@+id/button_new_unit"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="New Unit" />
 
-    <Button
-        android:id="@+id/button_new_person"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="New Person" />
+        <Button
+            android:id="@+id/button_new_person"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="New Person" />
+    </LinearLayout>
 
     <de.blox.treeview.TreeView
         android:id="@+id/tree_view"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        app:lineColor="@android:color/white"
+        app:lineColor="#000000"
         app:lineThickness="2dp"
-        android:background="#212121"/>
+        android:background="#FFFFFF"/>
 
 </LinearLayout>
 
