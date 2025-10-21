@@ -98,6 +98,10 @@ public class NatoOrganizationPlugin implements IPlugin {
         return pluginContext;
     }
 
+    public OrganizationManager getOrganizationManager() {
+        return ORGANIZATION_MANAGER;
+    }
+
     public void showMainLayout() {
         // Create the pane and its controller if they don't exist already
         if (mainPane == null) {

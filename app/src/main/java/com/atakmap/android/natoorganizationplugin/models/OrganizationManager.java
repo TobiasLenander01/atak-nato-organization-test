@@ -2,6 +2,7 @@ package com.atakmap.android.natoorganizationplugin.models;
 
 import androidx.annotation.Nullable;
 
+import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.Queue;
 import java.util.UUID;
@@ -22,6 +23,25 @@ public class OrganizationManager {
 
     public void setRootUnit(Unit rootUnit) {
         this.rootUnit = rootUnit;
+    }
+
+    public ArrayList<Unit> getAllUnits() {
+        ArrayList<Unit> units = new ArrayList<>();
+        if (rootUnit == null) {
+            return units;
+        }
+
+        Queue<TreeNode> queue = new LinkedList<>();
+        queue.add(rootUnit);
+
+        while (!queue.isEmpty()) {
+            TreeNode currentNode = queue.poll();
+            if (currentNode instanceof Unit) {
+                units.add((Unit) currentNode);
+                queue.addAll(currentNode.getChildren());
+            }
+        }
+        return units;
     }
 
     @Nullable
