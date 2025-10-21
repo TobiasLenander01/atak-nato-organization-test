@@ -85,6 +85,10 @@ public class NatoOrganizationPlugin implements IPlugin {
         uiService.removeToolbarItem(toolbarItem);
     }
 
+    public Context getPluginContext() {
+        return pluginContext;
+    }
+
     public void showMainLayout() {
         // Create the main pane and its controller if they don't exist already
         if (mainPane == null) {
