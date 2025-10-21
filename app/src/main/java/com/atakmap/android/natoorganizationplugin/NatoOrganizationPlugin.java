@@ -156,21 +156,19 @@ public class NatoOrganizationPlugin implements IPlugin {
     }
 
     public void showNewPersonLayout() {
-        // Create the pane and its controller if they don't exist already
-        if (newPersonPane == null) {
-            // 1. Inflate the layout
-            View view = PluginLayoutInflater.inflate(pluginContext, R.layout.new_person_layout, null);
+        // Always recreate the pane and controller to ensure fresh data
+        // 1. Inflate the layout
+        View view = PluginLayoutInflater.inflate(pluginContext, R.layout.new_person_layout, null);
 
-            // 2. Instantiate the controller
-            newPersonLayoutController = new NewPersonLayoutController(this, view);
+        // 2. Instantiate the controller
+        newPersonLayoutController = new NewPersonLayoutController(this, view);
 
-            // 3. Build the pane
-            newPersonPane = new PaneBuilder(view)
-                    .setMetaValue(Pane.RELATIVE_LOCATION, Pane.Location.Default)
-                    .setMetaValue(Pane.PREFERRED_WIDTH_RATIO, 0.5D)
-                    .setMetaValue(Pane.PREFERRED_HEIGHT_RATIO, 0.5D)
-                    .build();
-        }
+        // 3. Build the pane
+        newPersonPane = new PaneBuilder(view)
+                .setMetaValue(Pane.RELATIVE_LOCATION, Pane.Location.Default)
+                .setMetaValue(Pane.PREFERRED_WIDTH_RATIO, 0.5D)
+                .setMetaValue(Pane.PREFERRED_HEIGHT_RATIO, 0.5D)
+                .build();
 
         // Show the pane if it isn't visible
         if (!uiService.isPaneVisible(newPersonPane)) {
