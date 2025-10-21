@@ -8,9 +8,10 @@ public class Unit extends TreeNode {
     private String name;
     private UnitType unitType;
 
-    public Unit(String name) {
+    public Unit(String name, UnitType unitType) {
         super(name);
         this.name = name;
+        this.unitType = unitType;
     }
 
     public String getName() {
@@ -19,6 +20,10 @@ public class Unit extends TreeNode {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    public void setUnitType() {
+        this.unitType = unitType;
     }
 
     public UnitType getUnitType() {

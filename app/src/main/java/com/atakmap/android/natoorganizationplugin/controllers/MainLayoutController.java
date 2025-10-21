@@ -8,8 +8,10 @@ import androidx.annotation.NonNull;
 
 import com.atakmap.android.natoorganizationplugin.NatoOrganizationPlugin;
 import com.atakmap.android.natoorganizationplugin.R;
+import com.atakmap.android.natoorganizationplugin.enums.UnitType;
 import com.atakmap.android.natoorganizationplugin.models.Unit;
 import com.atakmap.android.natoorganizationplugin.tree.ViewHolder;
+import com.isrv.radio.Tre;
 
 import de.blox.treeview.BaseTreeAdapter;
 import de.blox.treeview.TreeNode;
@@ -67,27 +69,38 @@ public class MainLayoutController {
             }
         };
 
-        // Assign adapter to Tree View and add sample nodes for visibility during debugging
+        // Check if treeView exists
         if (treeView == null) {
             Log.w("MainLayoutController", "treeView is null - check layout for R.id.tree_view");
             return;
         }
 
-        TreeNode rootNode = new Unit("Root");
-
-        // Add a couple sample child nodes so the tree is visible when testing
-        TreeNode child1 = new Unit("Child 1");
-        TreeNode child2 = new Unit("Child 2");
-        rootNode.addChild(child1);
-        rootNode.addChild(child2);
-
+        // Create test data and set adapter
+        TreeNode rootNode = createTestData();
         adapter.setRootNode(rootNode);
         treeView.setAdapter(adapter);
-
-        Log.i("MainLayoutController", "TreeView adapter set and root node populated with 2 children");
     }
 
-    private void createTestData() {
+    private TreeNode createTestData() {
+        // Create Units
+        TreeNode brigadeNode = new Unit("7. Brigade", UnitType.Brigade);
+        TreeNode battalionNode1 = new Unit("1. Battalion", UnitType.Battalion);
+        TreeNode battalionNode2 = new Unit("2. Battalion", UnitType.Battalion);
+        TreeNode companyNode1 = new Unit("1. Company", UnitType.Company);
+        TreeNode companyNode2 = new Unit("2. Company", UnitType.Company);
+        TreeNode companyNode3 = new Unit("3. Company", UnitType.Company);
+        TreeNode companyNode4 = new Unit("4. Company", UnitType.Company);
 
+        // Add battalions to brigade
+        brigadeNode.addChild(battalionNode1);
+        brigadeNode.addChild(battalionNode2);
+
+        // Add companies to battalions
+        battalionNode1.addChild(companyNode1);
+        battalionNode1.addChild(companyNode2);
+        battalionNode2.addChild(companyNode3);
+        battalionNode2.addChild(companyNode4);
+
+        return brigadeNode;
     }
 }
