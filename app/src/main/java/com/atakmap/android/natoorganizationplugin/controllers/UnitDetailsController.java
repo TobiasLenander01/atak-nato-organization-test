@@ -20,7 +20,6 @@ public class UnitDetailsController {
 
     private Button backButton;
 
-    private final ImageView unitSymbolImageView;
     private final TextView unitNameTextView;
     private final TextView higherFormationTextView;
     private final TextView roleTextView;
@@ -29,7 +28,6 @@ public class UnitDetailsController {
         this.plugin = plugin;
         this.rootView = view;
 
-        unitSymbolImageView = rootView.findViewById(R.id.unitSymbolImageView);
         unitNameTextView = rootView.findViewById(R.id.unitNameTextView);
         higherFormationTextView = rootView.findViewById(R.id.higherFormationTextView);
         roleTextView = rootView.findViewById(R.id.roleTextView);
@@ -72,15 +70,11 @@ public class UnitDetailsController {
         } else {
             roleTextView.setText("");
         }
-
-        // We will set a default icon for now
-        unitSymbolImageView.setImageResource(android.R.drawable.ic_menu_gallery);
     }
 
     public void clearFields() {
         unitNameTextView.setText("");
         higherFormationTextView.setText("");
         roleTextView.setText("");
-        unitSymbolImageView.setImageResource(android.R.drawable.ic_menu_gallery);
     }
 }

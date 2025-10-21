@@ -144,6 +144,7 @@ public class NatoOrganizationPlugin implements IPlugin {
 
             // 2. Instantiate the controller
             unitDetailsController = new UnitDetailsController(this, view);
+            unitDetailsController.setUnitData(ORGANIZATION_MANAGER.getRootUnit());
 
             // 3. Build the pane
             unitDetailsPane = new PaneBuilder(view)

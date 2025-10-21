@@ -34,6 +34,7 @@ public class MainLayoutController {
     private TreeView treeView;
     private Button buttonNewUnit;
     private Button buttonNewPerson;
+    private Button buttonUnitDetails;
 
     /**
      * Constructor for the controller.
@@ -59,6 +60,7 @@ public class MainLayoutController {
         // Get buttons from layout
         buttonNewUnit = view.findViewById(R.id.button_new_unit);
         buttonNewPerson = view.findViewById(R.id.button_new_person);
+        buttonUnitDetails = view.findViewById(R.id.button_unit_details);
         setupButtons();
     }
 
@@ -121,6 +123,13 @@ public class MainLayoutController {
             @Override
             public void onClick(View v) {
                 plugin.showNewPersonLayout();
+            }
+        });
+        
+        buttonUnitDetails.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                plugin.showUnitDetailsLayout();
             }
         });
     }

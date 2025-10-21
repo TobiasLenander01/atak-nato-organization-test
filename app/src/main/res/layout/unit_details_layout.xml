@@ -19,35 +19,18 @@
         android:gravity="center_vertical"
         android:layout_marginBottom="16dp">
 
-
-
-        <ImageView
-            android:id="@+id/unitSymbolImageView"
-            android:layout_width="64dp"
-            android:layout_height="64dp"
-            android:contentDescription="Image Symbol"
-            android:src="@android:drawable/ic_menu_gallery" />
-
-        <LinearLayout
-            android:layout_width="0dp"
+        <TextView
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:layout_marginStart="16dp">
+            android:text="Unit Name"
+            android:textAppearance="?android:attr/textAppearanceSmall"/>
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Unit Name"
-                android:textAppearance="?android:attr/textAppearanceSmall"/>
-
-            <TextView
-                android:id="@+id/unitNameTextView"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textAppearance="?android:attr/textAppearanceLarge"
-                android:autofillHints="name" />
-        </LinearLayout>
+        <TextView
+            android:id="@+id/unitNameTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="?android:attr/textAppearanceLarge"
+            android:autofillHints="name" />
     </LinearLayout>
 
     <!-- Higher Formation -->
