@@ -11,7 +11,6 @@ import com.atakmap.android.natoorganizationplugin.R;
 import com.atakmap.android.natoorganizationplugin.enums.UnitType;
 import com.atakmap.android.natoorganizationplugin.models.Unit;
 import com.atakmap.android.natoorganizationplugin.tree.ViewHolder;
-import com.isrv.radio.Tre;
 
 import de.blox.treeview.BaseTreeAdapter;
 import de.blox.treeview.TreeNode;
@@ -51,6 +50,11 @@ public class MainLayoutController {
         // Get the treeview from layout
         treeView = view.findViewById(R.id.tree_view);
         setupTreeView();
+
+        // Get buttons from layout
+        buttonNewUnit = view.findViewById(R.id.button_new_unit);
+        buttonNewPerson = view.findViewById(R.id.button_new_person);
+        setupButtons();
     }
 
     private void setupTreeView() {
@@ -79,6 +83,22 @@ public class MainLayoutController {
         TreeNode rootNode = createTestData();
         adapter.setRootNode(rootNode);
         treeView.setAdapter(adapter);
+    }
+
+    private void setupButtons() {
+        buttonNewUnit.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                plugin.showNewUnitLayout();
+            }
+        });
+
+        buttonNewPerson.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                plugin.showNewPersonLayout();
+            }
+        });
     }
 
     private TreeNode createTestData() {
