@@ -7,7 +7,7 @@ import android.view.View;
 import com.atak.plugins.impl.PluginContextProvider;
 import com.atak.plugins.impl.PluginLayoutInflater;
 import com.atakmap.android.natoorganizationplugin.controllers.MainLayoutController;
-import com.atakmap.android.natoorganizationplugin.controllers.SecondLayoutController;
+import com.atakmap.android.natoorganizationplugin.controllers.UnitDetailsController;
 
 import gov.tak.api.plugin.IPlugin;
 import gov.tak.api.plugin.IServiceController;
@@ -28,11 +28,11 @@ public class NatoOrganizationPlugin implements IPlugin {
 
     // PANES
     Pane mainPane;
-    Pane secondPane;
+    Pane unitDetailsPane;
 
     // CONTROLLERS
     private MainLayoutController mainLayoutController;
-    private SecondLayoutController secondLayoutController;
+    private UnitDetailsController unitDetailsController;
 
     // CONSTRUCTOR
     public NatoOrganizationPlugin(IServiceController serviceController) {
@@ -90,7 +90,7 @@ public class NatoOrganizationPlugin implements IPlugin {
     }
 
     public void showMainLayout() {
-        // Create the main pane and its controller if they don't exist already
+        // Create the pane and its controller if they don't exist already
         if (mainPane == null) {
             // 1. Inflate the layout
             View view = PluginLayoutInflater.inflate(pluginContext, R.layout.main_layout, null);
@@ -113,17 +113,17 @@ public class NatoOrganizationPlugin implements IPlugin {
         }
     }
 
-    public void showSecondLayout() {
-        // Create the second pane and its controller if they don't exist already
-        if (secondPane == null) {
+    public void showUnitDetailsLayout() {
+        // Create the pane and its controller if they don't exist already
+        if (unitDetailsPane == null) {
             // 1. Inflate the layout
-            View view = PluginLayoutInflater.inflate(pluginContext, R.layout.second_layout, null);
+            View view = PluginLayoutInflater.inflate(pluginContext, R.layout.unit_details_layout, null);
 
             // 2. Instantiate the controller
-            secondLayoutController = new SecondLayoutController(this, view);
+            unitDetailsController = new UnitDetailsController(this, view);
 
             // 3. Build the pane
-            secondPane = new PaneBuilder(view)
+            unitDetailsPane = new PaneBuilder(view)
                     .setMetaValue(Pane.RELATIVE_LOCATION, Pane.Location.Default)
                     .setMetaValue(Pane.PREFERRED_WIDTH_RATIO, 0.5D)
                     .setMetaValue(Pane.PREFERRED_HEIGHT_RATIO, 0.5D)
@@ -131,9 +131,9 @@ public class NatoOrganizationPlugin implements IPlugin {
         }
 
         // Show the pane if it isn't visible
-        if (!uiService.isPaneVisible(secondPane)) {
+        if (!uiService.isPaneVisible(unitDetailsPane)) {
             // This will automatically hide any other panes
-            uiService.showPane(secondPane, null);
+            uiService.showPane(unitDetailsPane, null);
         }
     }
 }

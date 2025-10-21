@@ -39,7 +39,7 @@ public class UnitDetailsController {
 
     private void initializeView(){
         // Find the back button and set its click listener
-        backButton = rootView.findViewById(R.id.back_to_main_button);
+        backButton = rootView.findViewById(R.id.button_unit_details_back);
         backButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
