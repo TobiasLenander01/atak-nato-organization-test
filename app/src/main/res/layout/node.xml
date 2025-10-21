@@ -2,8 +2,13 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical"
     android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:background="#333333">
+    android:layout_height="wrap_content">
+
+    <ImageView
+        android:id="@+id/node_image_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:src="@drawable/battalion"/>
 
     <TextView
         android:layout_width="wrap_content"
@@ -11,9 +16,8 @@
         android:id="@+id/node_text_view"
         android:gravity="center"
         android:textColor="#000000"
-        android:background="#FFFFFF"
         android:textStyle="bold"
-        android:padding="4dp"
+        android:paddingBottom="1dp"
         />
 
 </LinearLayout>
