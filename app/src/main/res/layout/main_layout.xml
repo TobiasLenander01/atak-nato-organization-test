@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
     android:layout_height="match_parent"
     android:layout_width="match_parent">
@@ -18,9 +18,13 @@
         android:layout_height="wrap_content"
         android:text="New Person" />
 
-    <de.blox.treeview.TreeView xmlns:android="http://schemas.android.com/apk/res/android"
+    <de.blox.treeview.TreeView
         android:id="@+id/tree_view"
         android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+        android:layout_height="match_parent"
+        app:lineColor="@android:color/white"
+        app:lineThickness="2dp"
+        android:background="#212121"/>
 
 </LinearLayout>
+
