@@ -119,6 +119,11 @@ public class NatoOrganizationPlugin implements IPlugin {
                     .build();
         }
 
+        // Refresh the tree view to show any newly added units
+        if (mainLayoutController != null) {
+            mainLayoutController.refreshTreeView();
+        }
+
         // Show the pane if it isn't visible
         if (!uiService.isPaneVisible(mainPane)) {
             // This will automatically hide any other panes
@@ -175,26 +180,21 @@ public class NatoOrganizationPlugin implements IPlugin {
     }
 
     public void showNewUnitLayout() {
-        // Create the pane and its controller if they don't exist already
-        if (newUnitPane == null) {
-            // 1. Inflate the layout
-            View view = PluginLayoutInflater.inflate(pluginContext, R.layout.new_unit_layout, null);
+        // Always recreate the pane and controller to ensure fresh data
+        // 1. Inflate the layout
+        View view = PluginLayoutInflater.inflate(pluginContext, R.layout.new_unit_layout, null);
 
-            // 2. Instantiate the controller
-            newUnitLayoutController = new NewUnitLayoutController(this, view);
+        // 2. Instantiate the controller
+        newUnitLayoutController = new NewUnitLayoutController(this, view);
 
-            // 3. Build the pane
-            newUnitPane = new PaneBuilder(view)
-                    .setMetaValue(Pane.RELATIVE_LOCATION, Pane.Location.Default)
-                    .setMetaValue(Pane.PREFERRED_WIDTH_RATIO, 0.5D)
-                    .setMetaValue(Pane.PREFERRED_HEIGHT_RATIO, 0.5D)
-                    .build();
-        }
+        // 3. Build the pane
+        newUnitPane = new PaneBuilder(view)
+                .setMetaValue(Pane.RELATIVE_LOCATION, Pane.Location.Default)
+                .setMetaValue(Pane.PREFERRED_WIDTH_RATIO, 0.5D)
+                .setMetaValue(Pane.PREFERRED_HEIGHT_RATIO, 0.5D)
+                .build();
 
-        // Show the pane if it isn't visible
-        if (!uiService.isPaneVisible(newUnitPane)) {
-            // This will automatically hide any other panes
-            uiService.showPane(newUnitPane, null);
-        }
+        // Show the pane (this will automatically hide any other panes)
+        uiService.showPane(newUnitPane, null);
     }
 }
