@@ -5,6 +5,7 @@ import static com.atakmap.android.natoorganizationplugin.NatoOrganizationPlugin.
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 
@@ -152,5 +153,9 @@ public class MainLayoutController {
         if (adapter != null && ORGANIZATION_MANAGER.getRootUnit() != null) {
             adapter.setRootNode(ORGANIZATION_MANAGER.getRootUnit());
         }
+    }
+
+    public void showToast(String message) {
+        Toast.makeText(plugin.getPluginContext(), message, Toast.LENGTH_SHORT).show();
     }
 }

@@ -2,7 +2,6 @@ package com.atakmap.android.natoorganizationplugin;
 
 import android.content.Context;
 import android.view.View;
-
 import com.atak.plugins.impl.PluginContextProvider;
 import com.atak.plugins.impl.PluginLayoutInflater;
 import com.atakmap.android.natoorganizationplugin.controllers.MainLayoutController;
@@ -10,7 +9,6 @@ import com.atakmap.android.natoorganizationplugin.controllers.NewPersonLayoutCon
 import com.atakmap.android.natoorganizationplugin.controllers.NewUnitLayoutController;
 import com.atakmap.android.natoorganizationplugin.controllers.UnitDetailsController;
 import com.atakmap.android.natoorganizationplugin.models.OrganizationManager;
-
 import gov.tak.api.plugin.IPlugin;
 import gov.tak.api.plugin.IServiceController;
 import gov.tak.api.ui.IHostUIService;
@@ -21,7 +19,7 @@ import gov.tak.api.ui.ToolbarItemAdapter;
 import gov.tak.platform.marshal.MarshalManager;
 
 public class NatoOrganizationPlugin implements IPlugin {
-    
+
     // ORGANIZATION MANAGER THAT STORES ALL THE DATA
     public final static OrganizationManager ORGANIZATION_MANAGER = new OrganizationManager();
 
@@ -103,6 +101,10 @@ public class NatoOrganizationPlugin implements IPlugin {
     }
 
     public void showMainLayout() {
+        showMainLayout(null);
+    }
+
+    public void showMainLayout(String message) {
         // Create the pane and its controller if they don't exist already
         if (mainPane == null) {
             // 1. Inflate the layout
@@ -122,6 +124,9 @@ public class NatoOrganizationPlugin implements IPlugin {
         // Refresh the tree view to show any newly added units
         if (mainLayoutController != null) {
             mainLayoutController.refreshTreeView();
+            if (message != null) {
+                mainLayoutController.showToast(message);
+            }
         }
 
         // Show the pane if it isn't visible
