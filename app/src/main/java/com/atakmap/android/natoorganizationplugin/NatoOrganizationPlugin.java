@@ -23,7 +23,7 @@ import gov.tak.platform.marshal.MarshalManager;
 public class NatoOrganizationPlugin implements IPlugin {
     
     // ORGANIZATION MANAGER THAT STORES ALL THE DATA
-    private final static OrganizationManager ORGANIZATION_MANAGER = new OrganizationManager();
+    public final static OrganizationManager ORGANIZATION_MANAGER = new OrganizationManager();
 
     // PLUGIN VARIABLES
     IServiceController serviceController;

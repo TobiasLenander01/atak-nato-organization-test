@@ -1,5 +1,7 @@
 package com.atakmap.android.natoorganizationplugin.controllers;
 
+import static com.atakmap.android.natoorganizationplugin.NatoOrganizationPlugin.ORGANIZATION_MANAGER;
+
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
@@ -8,7 +10,9 @@ import androidx.annotation.NonNull;
 
 import com.atakmap.android.natoorganizationplugin.NatoOrganizationPlugin;
 import com.atakmap.android.natoorganizationplugin.R;
+import com.atakmap.android.natoorganizationplugin.enums.Rank;
 import com.atakmap.android.natoorganizationplugin.enums.UnitType;
+import com.atakmap.android.natoorganizationplugin.models.Person;
 import com.atakmap.android.natoorganizationplugin.models.Unit;
 import com.atakmap.android.natoorganizationplugin.tree.ViewHolder;
 
@@ -79,9 +83,11 @@ public class MainLayoutController {
             return;
         }
 
-        // Create test data and set adapter
-        TreeNode rootNode = createTestData();
-        adapter.setRootNode(rootNode);
+
+        // Create test data and add to static organization manager root node
+        ORGANIZATION_MANAGER.setRootUnit(createTestData());
+
+        adapter.setRootNode(ORGANIZATION_MANAGER.getRootUnit());
         treeView.setAdapter(adapter);
     }
 
@@ -101,15 +107,15 @@ public class MainLayoutController {
         });
     }
 
-    private TreeNode createTestData() {
+    private Unit createTestData() {
         // Create Units
-        TreeNode brigadeNode = new Unit("7. Brigade", UnitType.Brigade);
-        TreeNode battalionNode1 = new Unit("1. Battalion", UnitType.Battalion);
-        TreeNode battalionNode2 = new Unit("2. Battalion", UnitType.Battalion);
-        TreeNode companyNode1 = new Unit("1. Company", UnitType.Company);
-        TreeNode companyNode2 = new Unit("2. Company", UnitType.Company);
-        TreeNode companyNode3 = new Unit("3. Company", UnitType.Company);
-        TreeNode companyNode4 = new Unit("4. Company", UnitType.Company);
+        Unit brigadeNode = new Unit("7. Brigade", UnitType.Brigade);
+        Unit battalionNode1 = new Unit("1. Battalion", UnitType.Battalion);
+        Unit battalionNode2 = new Unit("2. Battalion", UnitType.Battalion);
+        Unit companyNode1 = new Unit("1. Company", UnitType.Company);
+        Unit companyNode2 = new Unit("2. Company", UnitType.Company);
+        Unit companyNode3 = new Unit("3. Company", UnitType.Company);
+        Unit companyNode4 = new Unit("4. Company", UnitType.Company);
 
         // Add battalions to brigade
         brigadeNode.addChild(battalionNode1);
@@ -120,6 +126,16 @@ public class MainLayoutController {
         battalionNode1.addChild(companyNode2);
         battalionNode2.addChild(companyNode3);
         battalionNode2.addChild(companyNode4);
+
+        // Create Persons
+        Person p1 = new Person("Pvt. Ryan", Rank.Private, companyNode1);
+        Person p2 = new Person("Cpt. Miller", Rank.Captain, companyNode1);
+        Person p3 = new Person("Sgt. Horvath", Rank.Sergeant, companyNode1);
+
+        // Add persons to unit
+        companyNode1.addPerson(p1);
+        companyNode1.addPerson(p2);
+        companyNode1.addPerson(p3);
 
         return brigadeNode;
     }

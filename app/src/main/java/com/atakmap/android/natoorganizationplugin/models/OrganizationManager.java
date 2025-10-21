@@ -1,29 +1,82 @@
 package com.atakmap.android.natoorganizationplugin.models;
 
-import java.util.ArrayList;
+import androidx.annotation.Nullable;
+
+import java.util.LinkedList;
+import java.util.Queue;
+import java.util.UUID;
+
+import de.blox.treeview.TreeNode;
 
 public class OrganizationManager {
-    private ArrayList<Unit> units;
-    private ArrayList<Person> personnel;
+    private Unit rootUnit;
 
     public OrganizationManager() {
-        units = new ArrayList<>();
-        personnel = new ArrayList<>();
+
     }
 
-    public void addUnit(Unit unit) {
-        units.add(unit);
+
+    public Unit getRootUnit() {
+        return rootUnit;
     }
 
-    public void addPerson(Person person) {
-        personnel.add(person);
+    public void setRootUnit(Unit rootUnit) {
+        this.rootUnit = rootUnit;
     }
 
-    public ArrayList<Unit> getUnits() {
-        return units;
+    @Nullable
+    public Unit findUnit(UUID unitId) {
+        if (rootUnit.getUuid().equals(unitId)) {
+            return rootUnit;
+        }
+
+        Queue<TreeNode> queue = new LinkedList<>();
+        for (TreeNode node : rootUnit.getChildren()) {
+            queue.add(node);
+        }
+
+        while (!queue.isEmpty()) {
+            Unit unit = (Unit) queue.poll();
+            if (unit.getUuid().equals(unitId)) {
+                return unit;
+            }
+            queue.addAll(unit.getChildren());
+        }
+
+        return null;
     }
 
-    public ArrayList<Person> getPersonnel() {
-        return personnel;
+    @Nullable
+    public Person findPerson(UUID personId) {
+        Queue<TreeNode> queue = new LinkedList<>();
+        queue.add(rootUnit);
+
+        while(!queue.isEmpty()) {
+            Unit unit = (Unit) queue.poll();
+            for (Person person : unit.getPersonnel()) {
+                if (person.getUuid().equals(personId)) {
+                    return person;
+                }
+            }
+            queue.addAll(unit.getChildren());
+        }
+
+        return null;
+    }
+
+    public void addPersonToUnit(Person person, Unit unit) {
+        unit.addPerson(person);
+        person.setUnit(unit);
+    }
+
+    public void removePersonFromUnit(Person person, Unit unit) {
+        unit.removePerson(person);
+        person.setUnit(null);
+    }
+
+    public void deleteUnit(Unit unit) {
+        if (unit.getParent() != null) {
+            unit.getParent().removeChild(unit);
+        }
     }
 }
