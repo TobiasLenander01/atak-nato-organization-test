@@ -8,6 +8,7 @@ import androidx.annotation.NonNull;
 
 import com.atakmap.android.natoorganizationplugin.NatoOrganizationPlugin;
 import com.atakmap.android.natoorganizationplugin.R;
+import com.atakmap.android.natoorganizationplugin.models.Unit;
 import com.atakmap.android.natoorganizationplugin.tree.ViewHolder;
 
 import de.blox.treeview.BaseTreeAdapter;
@@ -72,11 +73,11 @@ public class MainLayoutController {
             return;
         }
 
-        TreeNode rootNode = new TreeNode("Root");
+        TreeNode rootNode = new Unit("Root");
 
         // Add a couple sample child nodes so the tree is visible when testing
-        TreeNode child1 = new TreeNode("Child 1");
-        TreeNode child2 = new TreeNode("Child 2");
+        TreeNode child1 = new Unit("Child 1");
+        TreeNode child2 = new Unit("Child 2");
         rootNode.addChild(child1);
         rootNode.addChild(child2);
 
@@ -84,5 +85,9 @@ public class MainLayoutController {
         treeView.setAdapter(adapter);
 
         Log.i("MainLayoutController", "TreeView adapter set and root node populated with 2 children");
+    }
+
+    private void createTestData() {
+
     }
 }

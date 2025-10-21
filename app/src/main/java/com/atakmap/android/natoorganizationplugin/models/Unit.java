@@ -2,22 +2,16 @@ package com.atakmap.android.natoorganizationplugin.models;
 
 import com.atakmap.android.natoorganizationplugin.enums.UnitType;
 
-import java.util.ArrayList;
+import de.blox.treeview.TreeNode;
 
-public class Unit {
+public class Unit extends TreeNode {
     private String name;
     private UnitType unitType;
-    private Unit parent;
-    private ArrayList<Unit> children = new ArrayList<>();
 
-    public Unit( String name, UnitType unitType, Unit parent) {
-
+    public Unit(String name) {
+        super(name);
         this.name = name;
-        this.unitType = unitType;
-        this.parent = parent;
     }
-
-
 
     public String getName() {
         return name;
@@ -27,28 +21,12 @@ public class Unit {
         this.name = name;
     }
 
-
     public UnitType getUnitType() {
         return unitType;
     }
 
-    public void setUnitType(UnitType unitType) {
-        this.unitType = unitType;
-    }
-
-    public Unit getParent() {
-        return parent;
-    }
-
-    public void setParent(Unit parent) {
-        this.parent = parent;
-    }
-
-    public ArrayList<Unit> getChildren() {
-        return children;
-    }
-
-    public void setChildren(ArrayList<Unit> children) {
-        this.children = children;
+    @Override
+    public String toString() {
+        return name;
     }
 }

@@ -63,7 +63,7 @@ public class UnitDetailsController {
 
         unitNameTextView.setText(data.getName());
         if (data.getParent() != null) {
-            higherFormationTextView.setText(data.getParent().getName());
+            higherFormationTextView.setText(((Unit) data.getParent()).getName());
         } else {
             higherFormationTextView.setText("");
         }
