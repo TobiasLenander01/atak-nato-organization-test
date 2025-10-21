@@ -1,4 +1,4 @@
-package com.atakmap.android.natoorganizationplugin.models;
+package com.atakmap.android.natoorganizationplugin.enums;
 
 public enum Rank {
     Private,

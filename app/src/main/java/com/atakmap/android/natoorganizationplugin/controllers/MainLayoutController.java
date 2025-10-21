@@ -2,6 +2,7 @@ package com.atakmap.android.natoorganizationplugin.controllers;
 
 import android.util.Log;
 import android.view.View;
+import android.widget.Button;
 
 import androidx.annotation.NonNull;
 
@@ -18,9 +19,14 @@ import de.blox.treeview.TreeView;
  */
 public class MainLayoutController {
 
+    // CONTEXT
     private final NatoOrganizationPlugin plugin;
     private final View view;
+
+    // CONTROLS
     private TreeView treeView;
+    private Button buttonNewUnit;
+    private Button buttonNewPerson;
 
     /**
      * Constructor for the controller.
@@ -78,12 +84,5 @@ public class MainLayoutController {
         treeView.setAdapter(adapter);
 
         Log.i("MainLayoutController", "TreeView adapter set and root node populated with 2 children");
-    }
-
-    /**
-     * Handles the logic when the test button is pressed.
-     */
-    private void onTestButtonPressed() {
-        plugin.showSecondLayout();
     }
 }

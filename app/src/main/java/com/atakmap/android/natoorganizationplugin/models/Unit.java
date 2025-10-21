@@ -1,5 +1,7 @@
 package com.atakmap.android.natoorganizationplugin.models;
 
+import com.atakmap.android.natoorganizationplugin.enums.UnitType;
+
 import java.util.ArrayList;
 
 public class Unit {

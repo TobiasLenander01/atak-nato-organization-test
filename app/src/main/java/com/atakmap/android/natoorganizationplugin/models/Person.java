@@ -1,5 +1,7 @@
 package com.atakmap.android.natoorganizationplugin.models;
 
+import com.atakmap.android.natoorganizationplugin.enums.Rank;
+
 public class Person {
     private String Name;
     private Rank rank;
