@@ -1,35 +1,28 @@
-(Plugin Name)
+# NATO Organization
 
 
 _________________________________________________________________
 PURPOSE AND CAPABILITIES
 
-(General Description)
+Visualize a dynamic NATO Organizational chart showing a brigade and its companies etc.
 
 
 _________________________________________________________________
 STATUS
 
-(In Progress?  Expected release?  Released?  To Who?  When?)
+In progress
 
 _________________________________________________________________
 POINT OF CONTACTS
 
-(Who is developing this)
+Tobias Lenander - tobias.lenander@outlook.com
 
 _________________________________________________________________
 PORTS REQUIRED
 
-(This is important for ATO, networking, and other security concerns)
+Currently no network functionality. Integration with TAK server in progress.
 
 _________________________________________________________________
 EQUIPMENT REQUIRED
 
-_________________________________________________________________
-EQUIPMENT SUPPORTED
-
-_________________________________________________________________
-COMPILATION
-
-_________________________________________________________________
-DEVELOPER NOTES
+Android device capable of running ATAK CIV
